@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "id": "kokindle-ssh",
+  "version": "0.0.1",
+  "title": "KoKindle SSH",
+  "description": "Start and stop the eink-sdk key-only SSH server.",
+  "needs": ["ui-host"],
+  "ui": ["main.jsx"],
+  "requiresExecutables": {
+    "/mnt/us/.eink-sdk/control/ssh-server": "Install the opkg runtime and dropbear, then authorize a key."
+  },
+  "actions": {
+    "open": {
+      "argv": [
+        "/usr/bin/lipc-set-prop",
+        "com.lab126.appmgrd",
+        "start",
+        "app://com.lab126.KPPMainApp/?view=KPP_MOD_KOKINDLE_SSH_CONTROL"
+      ],
+      "user": "framework"
+    }
+  },
+  "apps": [
+    {
+      "id": "control",
+      "title": "SSH",
+      "icon": "assets/ssh.svg",
+      "action": "open"
+    }
+  ]
+}

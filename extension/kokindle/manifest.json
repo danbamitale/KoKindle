@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "id": "kokindle",
+  "version": "0.3.0",
+  "title": "KoKindle Library",
+  "description": "Folder and series library for the stock Kindle UI.",
+  "needs": [
+    "ui-host"
+  ],
+  "ui": [
+    "main.jsx"
+  ],
+  "actions": {
+    "open": {
+      "argv": [
+        "/usr/bin/lipc-set-prop",
+        "com.lab126.appmgrd",
+        "start",
+        "app://com.lab126.KPPMainApp/?view=KPP_MOD_KOKINDLE_LIBRARY"
+      ],
+      "user": "framework"
+    }
+  },
+  "apps": [
+    {
+      "id": "library",
+      "title": "KoKindle",
+      "icon": "assets/kokindle.svg",
+      "action": "open"
+    }
+  ],
+  "settings": {
+    "recentView": "mosaic",
+    "recentSort": "recent",
+    "latestView": "mosaic",
+    "latestSort": "added",
+    "libraryView": "list",
+    "librarySort": "title",
+    "seriesView": "mosaic",
+    "seriesSort": "name",
+    "authorsView": "mosaic",
+    "authorsSort": "name",
+    "seriesBooksView": "mosaic",
+    "seriesBooksSort": "series",
+    "authorBooksView": "list",
+    "authorBooksSort": "series",
+    "devKit": false
+  },
+  "settingsSchema": {
+    "recentView": {
+      "type": "string"
+    },
+    "recentSort": {
+      "type": "string"
+    },
+    "latestView": {
+      "type": "string"
+    },
+    "latestSort": {
+      "type": "string"
+    },
+    "libraryView": {
+      "type": "string"
+    },
+    "librarySort": {
+      "type": "string"
+    },
+    "seriesView": {
+      "type": "string"
+    },
+    "seriesSort": {
+      "type": "string"
+    },
+    "authorsView": {
+      "type": "string"
+    },
+    "authorsSort": {
+      "type": "string"
+    },
+    "seriesBooksView": {
+      "type": "string"
+    },
+    "seriesBooksSort": {
+      "type": "string"
+    },
+    "authorBooksView": {
+      "type": "string"
+    },
+    "authorBooksSort": {
+      "type": "string"
+    },
+    "devKit": {
+      "type": "boolean"
+    }
+  }
+}

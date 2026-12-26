@@ -1,0 +1,20 @@
+build/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.superpowers/
+.idea/
+*.iml
+
+# Screenshots for the UI design hand-off; contain copyrighted book covers.
+design/screens/
+design/screens.zip
+.DS_Store
+design/redesign/artboards/
+
+# Personal scripts (device address etc.)
+local/
+
+# Local secrets
+.env

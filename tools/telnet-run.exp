@@ -1,0 +1,28 @@
+#!/usr/bin/expect -f
+# Run one shell command on the Kindle's jailbreak telnet shell (root, no login) and exit with its status.
+# Usage: telnet-run.exp HOST PORT COMMAND [TIMEOUT_S]
+if {[llength $argv] < 3} { puts stderr "usage: telnet-run.exp host port command \[timeout\]"; exit 2 }
+lassign $argv host port cmd t
+if {$t eq ""} { set t 300 }
+set timeout 15
+log_user 0
+spawn -noecho telnet $host $port
+expect {
+    -re {[#$] $} {}
+    -re {login: $} { puts stderr "telnet asks for a login; this script expects the jailbreak's no-auth root shell"; exit 1 }
+    timeout { puts stderr "no shell prompt from $host:$port"; exit 1 }
+    eof { puts stderr "telnet to $host:$port closed"; exit 1 }
+}
+set timeout $t
+# The marker is split in the sent text so the echoed command never matches it.
+send -- "$cmd; echo \"__KK\"\"_RC=\$?\"\r"
+log_user 1
+expect {
+    -re {__KK_RC=(\d+)} { set rc $expect_out(1,string) }
+    timeout { puts stderr "\ncommand timed out after ${t}s"; exit 124 }
+    eof { puts stderr "\ntelnet closed before the command finished"; exit 1 }
+}
+log_user 0
+send -- "exit\r"
+expect eof
+exit $rc
